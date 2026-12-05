@@ -114,3 +114,8 @@ Tested across 10 benchmark queries (7 factual questions grounded in `docs/` + 3 
 
 Accuracy: 10/10 (100%)
 Avg Latency: 0.62s
+
+## Development Notes
+
+- **Architecture & Evaluation:** Designed the chunking strategy, cosine retrieval pipeline, Pydantic schema constraints, and 10-case hallucination evaluation suite.
+- **AI Tooling:** Used an AI coding assistant for boilerplate scaffolding, SDK migration troubleshooting, and documentation formatting; all code and evaluation outputs were reviewed and verified locally.
