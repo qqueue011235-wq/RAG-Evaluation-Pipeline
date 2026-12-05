@@ -1,0 +1,32 @@
+# --- Dependencies ---
+node_modules/
+vendor/
+venv/
+.venv/
+
+# --- Build & Compiled Output ---
+dist/
+build/
+target/
+__pycache__/
+*.pyc
+*.class
+
+# --- Logs & Temporary Files ---
+*.log
+*.tmp
+temp/
+!important.log    # Exception: track this specific log file
+
+# --- Secrets & Local Configuration ---
+.env
+.env.local
+*.pem
+config/secrets.json
+
+# --- OS & Editor Files ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

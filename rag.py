@@ -1,12 +1,13 @@
 import glob
 import os
+from typing import cast
 import numpy as np
+from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 from pydantic import BaseModel
 
-from google.genai import types
-
+load_dotenv()  # Loads GEMINI_API_KEY from .env
 client = genai.Client()  # Reads GEMINI_API_KEY from environment
 
 
@@ -18,7 +19,7 @@ class AnswerSchema(BaseModel):
 
 def load_and_chunk(docs_dir: str = "docs") -> list[dict]:
     chunks = []
-    for path in glob.glob(f"{docs_dir}/*.md"):
+    for path in glob.glob(os.path.join(docs_dir, "*.md")):
         with open(path, "r", encoding="utf-8") as f:
             # Split by double newline for clean paragraph chunks
             paragraphs = [p.strip() for p in f.read().split("\n\n") if p.strip()]
@@ -27,10 +28,10 @@ def load_and_chunk(docs_dir: str = "docs") -> list[dict]:
     return chunks
 
 
-def embed_texts(texts: list[types.ContentUnion]) -> np.ndarray:
+def embed_texts(texts: list[str]) -> np.ndarray:
     res = client.models.embed_content(
-        model="text-embedding-004",
-        contents=texts,
+        model="gemini-embedding-001",
+        contents=cast(types.ContentListUnion, texts),
     )
     return np.array([e.values for e in (res.embeddings or [])])
 
@@ -53,8 +54,8 @@ def ask(query: str, chunks: list[dict], chunk_vecs: np.ndarray) -> AnswerSchema:
         [f"[{c['source']}]: {c['text']}" for c in context_items]
     )
 
-    prompt = f"""Answer the question using ONLY the provided context. 
-If the answer is not in the context, set is_supported_by_context to false and state that you don't know.
+    prompt = f"""Answer the question using ONLY the provided context.
+If the answer is not in the context, set is_supported_by_context to false, set source_file to "NONE", and state that you don't know.
 
 Context:
 {context_block}
@@ -62,7 +63,7 @@ Context:
 Question: {query}"""
 
     response = client.models.generate_content(
-        model="gemini-2.5-flash",
+        model="gemini-3.5-flash-lite",
         contents=prompt,
         config=types.GenerateContentConfig(
             response_mime_type="application/json",
@@ -70,6 +71,6 @@ Question: {query}"""
             temperature=0.0,
         ),
     )
-    if response.text is None:
-        raise ValueError("The model returned an empty response")
+    if not response.text:
+        raise ValueError("Model returned an empty response.")
     return AnswerSchema.model_validate_json(response.text)
