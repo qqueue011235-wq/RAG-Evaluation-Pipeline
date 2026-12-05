@@ -47,7 +47,7 @@ query ──▶ embed_texts() ──▶ cosine_similarity (top-k=3) ──▶ as
 1. **Clone the repository and create a virtual environment:**
 
    ```bash
-   git clone https://github.com/<your-username>/<your-repo-name>.git
+   git clone https://github.com/qqueue011235-wq/RAG-Evaluation-Pipeline
    cd <your-repo-name>
    python -m venv .venv
    # Windows: .venv\Scripts\activate | macOS/Linux: source .venv/bin/activate
