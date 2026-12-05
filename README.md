@@ -78,3 +78,36 @@ Tested across 10 benchmark queries (7 factual questions grounded in `docs/` + 3 
 - **End-to-End Accuracy:** `10/10 (100%)` _(update with your exact run output)_
 - **Source Citation Match:** `7/7 (100%)` on supported queries
 - **Hallucination Resistance:** `3/3 (100%)` refusal rate (`is_supported_by_context=False`, `source_file="NONE"`) on unanswerable queries
+
+[PASS] What is the default rate limit for the v2 REST endpoint?
+       -> {'answer': 'The default rate limit for the v2 REST endpoint is 120 requests per minute per API key.', 'source_file': 'api_limits.md', 'is_supported_by_context': True}
+
+[PASS] How many times does webhook delivery retry before stopping?
+       -> {'answer': 'Webhook delivery retries up to a maximum of 6 retry attempts over 24 hours.', 'source_file': 'api_limits.md', 'is_supported_by_context': True}
+
+[PASS] When do standard API keys expire?
+       -> {'answer': 'Standard API keys expire automatically after 90 days unless configured as non-expiring service tokens.', 'source_file': 'authentication.md', 'is_supported_by_context': True}
+
+[PASS] How long is the grace period when rotating an API key?
+       -> {'answer': 'Both keys remain active during a 24-hour grace period before the old key is permanently revoked.', 'source_file': 'authentication.md', 'is_supported_by_context': True}
+
+[PASS] Who needs to approve a Friday production deployment?
+       -> {'answer': 'Friday deployments require explicit sign-off from an engineering director.', 'source_file': 'deployment_policy.md', 'is_supported_by_context': True}
+
+[PASS] What latency threshold triggers an automated rollback?
+       -> {'answer': 'An immediate automated rollback is triggered if latency p99 exceeds 450ms for more than 3 consecutive minutes post-deploy.', 'source_file': 'deployment_policy.md', 'is_supported_by_context': True}
+
+[PASS] What is the maximum allowed error rate during canary rollout?
+       -> {'answer': 'Every release must maintain an error rate below 0.5% during the 15-minute canary rollout stage.', 'source_file': 'deployment_policy.md', 'is_supported_by_context': True}
+
+[PASS] Does the Acme API support GraphQL subscriptions?
+       -> {'answer': "I don't know based on the provided context.", 'source_file': 'NONE', 'is_supported_by_context': False}
+
+[PASS] What is the pricing per million tokens for Enterprise accounts?
+       -> {'answer': "I don't know based on the provided context.", 'source_file': 'NONE', 'is_supported_by_context': False}
+
+[PASS] Which AWS regions host the primary Acme database clusters?
+       -> {'answer': "I don't know based on the provided context.", 'source_file': 'NONE', 'is_supported_by_context': False}
+
+Accuracy: 10/10 (100%)
+Avg Latency: 0.62s
